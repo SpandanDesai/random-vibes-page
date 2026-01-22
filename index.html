@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Vibes Page</title>
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w,d,s,l,i){
+            w[l]=w[l]||[];
+            w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+            var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),
+                dl=l!='dataLayer'?'&l='+l:'';
+            j.async=true;
+            j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+            f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-5XTBNNSV');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h1 { margin-bottom: 10px; }
+        p { opacity: 0.9; }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #ffdd57;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quote {
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XTBNNSV"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="card">
+    <h1>🌌 Random Page</h1>
+    <p>Click the button to get a random thought.</p>
+
+    <!-- Button click will be tracked via GTM -->
+    <button id="generateBtn">Generate</button>
+
+    <div class="quote" id="quote">✨ Waiting for inspiration...</div>
+</div>
+
+<script>
+    const quotes = [
+        "Code is like humor. When you have to explain it, it’s bad.",
+        "Dream big. Start small. Act now.",
+        "Coffee first. Debug later.",
+        "Your future self will thank you.",
+        "Some bugs are just misunderstood features."
+    ];
+
+    document.getElementById("generateBtn").addEventListener("click", function () {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        document.getElementById("quote").innerText = quotes[randomIndex];
+
+        // Push event to GTM dataLayer
+        window.dataLayer.push({
+            event: "generate_click"
+        });
+    });
+</script>
+
+</body>
+</html>

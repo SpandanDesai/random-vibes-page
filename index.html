@@ -2,66 +2,196 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Random Vibes Page</title>
 
     <!-- Google Tag Manager -->
     <script>
-        (function(w,d,s,l,i){
-            w[l]=w[l]||[];
-            w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-            var f=d.getElementsByTagName(s)[0],
-                j=d.createElement(s),
-                dl=l!='dataLayer'?'&l='+l:'';
-            j.async=true;
-            j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-            f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-5XTBNNSV');
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5XTBNNSV');
     </script>
     <!-- End Google Tag Manager -->
 
     <style>
+        :root {
+            color-scheme: dark;
+            --bg-start: #1d2671;
+            --bg-end: #c33764;
+            --accent: #ffdd57;
+            --accent-strong: #ffd028;
+            --text-main: #f8f9ff;
+            --text-soft: rgba(248, 249, 255, 0.78);
+            --surface: rgba(255, 255, 255, 0.12);
+            --surface-border: rgba(255, 255, 255, 0.18);
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #1d2671, #c33764);
-            color: #fff;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: var(--text-main);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 24px;
+            transition: background 400ms ease;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 30px;
-            width: 350px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: min(100%, 460px);
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--surface-border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow);
             text-align: center;
         }
 
-        h1 { margin-bottom: 10px; }
-        p { opacity: 0.9; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
 
-        button {
-            margin-top: 20px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 25px;
-            background: #ffdd57;
-            color: #333;
+        h1 {
+            margin: 18px 0 12px;
+            font-size: clamp(2rem, 5vw, 2.7rem);
+        }
+
+        .subtitle {
+            margin: 0 auto;
+            max-width: 32ch;
+            line-height: 1.5;
+            color: var(--text-soft);
+        }
+
+        .quote-box {
+            margin-top: 26px;
+            padding: 24px;
+            border-radius: 20px;
+            background: rgba(10, 12, 30, 0.18);
+            text-align: left;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 221, 87, 0.16);
+            color: #ffe98c;
+            font-size: 0.82rem;
             font-weight: bold;
-            cursor: pointer;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
         }
 
         .quote {
-            margin-top: 20px;
+            margin: 0;
+            min-height: 72px;
+            font-size: 1.2rem;
+            line-height: 1.6;
             font-style: italic;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            font-size: 0.92rem;
+            color: var(--text-soft);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            appearance: none;
+            border: none;
+            border-radius: 999px;
+            padding: 13px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        button:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, 0.35);
+            outline-offset: 3px;
+        }
+
+        .primary-btn {
+            background: var(--accent);
+            color: #2d2500;
+            box-shadow: 0 10px 25px rgba(255, 208, 40, 0.25);
+        }
+
+        .primary-btn:hover {
+            background: var(--accent-strong);
+        }
+
+        .ghost-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .hint {
+            margin-top: 18px;
+            color: var(--text-soft);
+            font-size: 0.92rem;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.85rem;
+            color: rgba(248, 249, 255, 0.62);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 24px;
+            }
+
+            .actions,
+            .meta {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
         }
     </style>
 </head>
-
 <body>
 
 <!-- Google Tag Manager (noscript) -->
@@ -71,34 +201,128 @@
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<div class="card">
-    <h1>🌌 Random Page</h1>
-    <p>Click the button to get a random thought.</p>
+<main class="card">
+    <div class="eyebrow">✨ Mood generator</div>
+    <h1>Random Vibes</h1>
+    <p class="subtitle">Generate a fresh thought, switch the atmosphere, and keep the energy moving.</p>
 
-    <!-- Button click will be tracked via GTM -->
-    <button id="generateBtn">Generate</button>
+    <section class="quote-box" aria-live="polite" aria-atomic="true">
+        <span class="tag" id="moodTag">Warm up</span>
+        <p class="quote" id="quote">✨ Waiting for inspiration...</p>
+        <div class="meta">
+            <span id="themeLabel">Theme: Cosmic Bloom</span>
+            <span id="historyCount">0 vibes served</span>
+        </div>
+    </section>
 
-    <div class="quote" id="quote">✨ Waiting for inspiration...</div>
-</div>
+    <div class="actions">
+        <button class="primary-btn" id="generateBtn" type="button">Generate vibe</button>
+        <button class="ghost-btn" id="themeBtn" type="button">Shuffle colors</button>
+    </div>
+
+    <p class="hint">Tip: press the space bar to generate a new vibe.</p>
+    <p class="footer-note" id="statusText">Ready when you are.</p>
+</main>
 
 <script>
-    const quotes = [
-        "Code is like humor. When you have to explain it, it’s bad.",
-        "Dream big. Start small. Act now.",
-        "Coffee first. Debug later.",
-        "Your future self will thank you.",
-        "Some bugs are just misunderstood features."
+    window.dataLayer = window.dataLayer || [];
+
+    const vibes = [
+        { text: 'Code is like humor. When you have to explain it, it is probably too complicated.', mood: 'Builder mode' },
+        { text: 'Dream big. Start small. Act now.', mood: 'Momentum' },
+        { text: 'Coffee first. Debug later.', mood: 'Recharge' },
+        { text: 'Your future self will thank you for the tiny step you take today.', mood: 'Long game' },
+        { text: 'Some bugs are just misunderstood features waiting for a better story.', mood: 'Reframe' },
+        { text: 'Done is a bridge to better.', mood: 'Ship it' },
+        { text: 'A calm mind ships cleaner code.', mood: 'Focus' },
+        { text: 'Make it playful and people will come back to it.', mood: 'Creative spark' }
     ];
 
-    document.getElementById("generateBtn").addEventListener("click", function () {
-        const randomIndex = Math.floor(Math.random() * quotes.length);
-        document.getElementById("quote").innerText = quotes[randomIndex];
+    const themes = [
+        { name: 'Cosmic Bloom', start: '#1d2671', end: '#c33764', accent: '#ffdd57', accentStrong: '#ffd028' },
+        { name: 'Aurora Pulse', start: '#0f2027', end: '#2c5364', accent: '#7df9ff', accentStrong: '#59eff7' },
+        { name: 'Sunset Pop', start: '#42275a', end: '#734b6d', accent: '#ffb86c', accentStrong: '#ff9d42' },
+        { name: 'Neon Forest', start: '#134e5e', end: '#71b280', accent: '#d9ff70', accentStrong: '#cbff42' }
+    ];
 
-        // Push event to GTM dataLayer
+    const quoteEl = document.getElementById('quote');
+    const moodTagEl = document.getElementById('moodTag');
+    const statusTextEl = document.getElementById('statusText');
+    const historyCountEl = document.getElementById('historyCount');
+    const themeLabelEl = document.getElementById('themeLabel');
+    const generateBtn = document.getElementById('generateBtn');
+    const themeBtn = document.getElementById('themeBtn');
+
+    let lastVibeIndex = -1;
+    let lastThemeIndex = 0;
+    let generatedCount = 0;
+
+    function pushAnalytics(eventName, details) {
         window.dataLayer.push({
-            event: "generate_click"
+            event: eventName,
+            ...details
         });
+    }
+
+    function getRandomIndex(length, previousIndex) {
+        if (length <= 1) {
+            return 0;
+        }
+
+        let nextIndex = previousIndex;
+        while (nextIndex === previousIndex) {
+            nextIndex = Math.floor(Math.random() * length);
+        }
+        return nextIndex;
+    }
+
+    function applyTheme(index) {
+        const theme = themes[index];
+        document.documentElement.style.setProperty('--bg-start', theme.start);
+        document.documentElement.style.setProperty('--bg-end', theme.end);
+        document.documentElement.style.setProperty('--accent', theme.accent);
+        document.documentElement.style.setProperty('--accent-strong', theme.accentStrong);
+        themeLabelEl.textContent = 'Theme: ' + theme.name;
+        statusTextEl.textContent = 'Theme switched to ' + theme.name + '.';
+        lastThemeIndex = index;
+
+        pushAnalytics('theme_shuffle', {
+            theme_name: theme.name
+        });
+    }
+
+    function generateVibe() {
+        const nextIndex = getRandomIndex(vibes.length, lastVibeIndex);
+        const nextVibe = vibes[nextIndex];
+
+        quoteEl.textContent = '“' + nextVibe.text + '”';
+        moodTagEl.textContent = nextVibe.mood;
+        generatedCount += 1;
+        historyCountEl.textContent = generatedCount + (generatedCount === 1 ? ' vibe served' : ' vibes served');
+        statusTextEl.textContent = 'Fresh vibe generated: ' + nextVibe.mood + '.';
+        lastVibeIndex = nextIndex;
+
+        pushAnalytics('generate_click', {
+            mood: nextVibe.mood,
+            quote_index: nextIndex
+        });
+    }
+
+    generateBtn.addEventListener('click', generateVibe);
+
+    themeBtn.addEventListener('click', function () {
+        const nextThemeIndex = getRandomIndex(themes.length, lastThemeIndex);
+        applyTheme(nextThemeIndex);
     });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.code === 'Space' && event.target === document.body) {
+            event.preventDefault();
+            generateVibe();
+        }
+    });
+
+    applyTheme(lastThemeIndex);
 </script>
 
 </body>
